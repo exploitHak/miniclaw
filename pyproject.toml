@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "miniclaw"
+version = "0.1.0"
+description = "Linux-first local mini agent runner for small local models"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Proprietary" }
+authors = [
+  { name = "OpenAI Codex + user workspace" }
+]
+dependencies = [
+  "fastapi>=0.115",
+  "pydantic>=2.6",
+  "python-multipart>=0.0.9",
+  "pyyaml>=6.0",
+  "uvicorn>=0.30",
+]
+
+[project.scripts]
+miniclaw = "miniclaw_app.cli:main"
+
+[tool.setuptools]
+packages = ["miniclaw_app"]
